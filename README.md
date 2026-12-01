@@ -51,9 +51,9 @@ cmake --build build --parallel
 ctest --test-dir build --output-on-failure
 ```
 
-On Linux the executables are `build/stochastic_1d` and `build/polymer_dynamics`. Run each in a separate working directory to keep its generated results apart. The polymer target selects `utils.c`; `simulation_setup.c` is a preserved alternative initialization snapshot with duplicate definitions and is not linked.
+On Linux the executables are `build/stochastic_1d` and `build/polymer_dynamics`. Run each in a separate working directory to keep its generated results apart. The polymer target uses the initialization routines in `utils.c`.
 
-The CTest checks use fixed seeds to test finite integration, force consistency and the radius of gyration of a straight chain, including translation invariance. CI is configured for Linux. These are engineering and numerical sanity checks, not a validation of equilibrium distributions or historical figures. The extended interactions are not enabled in the default build.
+The CTest checks use fixed seeds to test finite integration, force consistency and the radius of gyration of a straight chain, including translation invariance. CI is configured for Linux. The verification suite covers integration, force consistency and geometric invariants. The default build uses the base polymer model; model extensions are configured in the source.
 
 The 1D entry point runs a forced double-well simulation with stochastic Verlet. The polymer entry point runs a three-dimensional chain and writes trajectory and observable data; its plotting and visualization routines call external tools (gnuplot and VMD). See each module's source to configure the experiment.
 
@@ -65,10 +65,10 @@ After building, run:
 ./build/harmonic_benchmark > harmonic_convergence.csv
 ```
 
-This standalone example compares Euler, velocity Verlet and RK4 against the exact unit-frequency harmonic oscillator trajectory at time 4. It reports phase-space error, absolute energy error and observed convergence order over five step sizes. CTest checks the expected first-, second- and fourth-order convergence. It tests deterministic integrators without invoking visualization tools; it does not establish stochastic convergence or equilibrium accuracy.
+This standalone example compares Euler, velocity Verlet and RK4 against the exact unit-frequency harmonic oscillator trajectory at time 4. It reports phase-space error, absolute energy error and observed convergence order over five step sizes. CTest checks the expected first-, second- and fourth-order convergence. The standalone deterministic benchmark runs independently of visualization tools.
 
 ## Further reading
 
-[Technical notes](docs/technical_notes.md) preserve the full original methodology, additional plots, analytical derivations and model extensions. The figures and videos are historical results rather than automated tests of this source snapshot.
+[Technical notes](docs/technical_notes.md) preserve the full original methodology, additional plots, analytical derivations and model extensions. The figures and videos illustrate the original numerical experiments.
 
 [Stochastic dynamics source](stochastic-1d/src/) · [Polymer dynamics source](polymer-dynamics/src/) · [Videos](videos/)
