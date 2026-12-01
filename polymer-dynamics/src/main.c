@@ -3,7 +3,7 @@
 int main() {
 
 #ifdef COMPLEXMODEL
-    printf("Ejecutando en COMPLEXMODEL...\n");
+    printf("Running COMPLEXMODEL...\n");
 #endif
 
     Inicializar();
@@ -21,7 +21,7 @@ int main() {
 
     double buffer[6];
 
-    // BLOQUE DE ACTUALIZACION //
+    // UPDATE BLOCK //
     for (int j = 0; j < Nbloques; j++) {
 
         FILE* f_xyz = crear_archivo_xyz(j + 1);
@@ -31,32 +31,32 @@ int main() {
             int total_steps = j * pasos_por_bloque + local_steps;
             double t_actual = total_steps * dt;
 
-            // INTEGRADO
+            // INTEGRATION
             nsteps++;
             verlet_estocastico_3D(P);
-            // posicion de particula 1:
-			//printf("posicion particula 1 en paso %d: %.5f %.5f %.5f\n", total_steps, P[0].pos.x, P[0].pos.y, P[0].pos.z);
+            // Position of particle 1:
+			//printf("Particle 1 position at step %d: %.5f %.5f %.5f\n", total_steps, P[0].pos.x, P[0].pos.y, P[0].pos.z);
             // 
-            // CALCULO ENERGIAS
+            // ENERGY COMPUTATION
             Actualizar_Energias(P);
             double Ecin_step = 0.0, Epot_step = 0.0;
             for (int n = 0; n < N_particulas; n++) {
-                Ecin_step += P[n].Ecin / (3 * N_particulas); //normalizado por grados de libertad
-                Epot_step += P[n].Epot / (N_particulas - 1); //normalizado por numero de muelles
+                Ecin_step += P[n].Ecin / (3 * N_particulas); //Normalized by degrees of freedom
+                Epot_step += P[n].Epot / (N_particulas - 1); //Normalized by the number of springs
             }
-            // RADIO DE GIRO Y LONGITUD EFECTIVA
+            // RADIUS OF GYRATION AND EFFECTIVE LENGTH
             double Rg = Radio_giro(P);
             double Rg2 = Rg * Rg;
             double L_eff = Longitud_efectiva(P, 0);
 
-            // ACUMULADOS
+            // ACCUMULATORS
             Rg_acum += (Rg - Rg_acum) / nsteps;
             Rg2_acum += (Rg2 - Rg2_acum) / nsteps;
             L_eff_acum += (L_eff - L_eff_acum) / nsteps;
             Ecin_acum += (Ecin_step - Ecin_acum) / nsteps;
             Epot_acum += (Epot_step - Epot_acum) / nsteps;
 
-            // LLENADO DEL BUFFER
+            // FILL BUFFER
             buffer[0] = t_actual;
             buffer[1] = Ecin_acum;
             buffer[2] = Epot_acum;
@@ -64,30 +64,30 @@ int main() {
             buffer[4] = Rg2_acum;
             buffer[5] = L_eff_acum;
 
-            // VOLCADO DE DATOS
+            // WRITE DATA
             guardar_bloque_xyz(P, f_xyz, total_steps);
             if (total_steps % 100 == 0) {
                 Escribir_buffer(f_variables, buffer);
-                //printf("Paso %d: t=%.2f, Ecin=%.5f, Epot=%.5f, Rg=%.5f\n",
+                //printf("Step %d: t=%.2f, Ecin=%.5f, Epot=%.5f, Rg=%.5f\n",
                     //total_steps, t_actual, Ecin_acum, Epot_acum, Rg_acum);
             }
         }
         fclose(f_xyz);
         fclose(f_variables);
-        printf("Bloque %d guardado.\n", j + 1);
+        printf("Block %d saved.\n", j + 1);
     }
 
 
-    // ESTIMADORES DE TERMALIZADO
-    printf("Energia cinetica promedio: %.5f\n", Ecin_acum);
-    printf("Energia potencial promedio: %.5f\n", Epot_acum);
-    printf("Longitud efectiva promedio: %.5f\n", L_eff_acum);
-    printf("Radio de giro promedio al cuadrado: %.5f\n", Rg_acum * Rg_acum);
-    printf("Radio de giro al cuadrado promedio: %.5f\n", Rg2_acum);
+    // THERMAL EQUILIBRIUM ESTIMATES
+    printf("Mean kinetic energy: %.5f\n", Ecin_acum);
+    printf("Mean potential energy: %.5f\n", Epot_acum);
+    printf("Mean effective length: %.5f\n", L_eff_acum);
+    printf("Squared mean radius of gyration: %.5f\n", Rg_acum * Rg_acum);
+    printf("Mean squared radius of gyration: %.5f\n", Rg2_acum);
 
 
 
-    // DIBUJADO
+    // PLOTTING
     //Ajuste_Rg_en_b();
     //Ajuste_Rg_en_N();
     //Ajuste_Rg_en_k();
@@ -98,6 +98,6 @@ int main() {
     crear_script_vmd(Nbloques);
     system("vmd -e ver_polimero.vmd");
 
-    printf("Simulacion completa.\n");
+    printf("Simulation complete.\n");
     return 0;
 }

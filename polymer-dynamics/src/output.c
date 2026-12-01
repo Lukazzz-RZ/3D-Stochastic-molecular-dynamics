@@ -1,6 +1,6 @@
 #include "../include/polymer_md.h"
 
-// FUNCIONES DE ESCRITURA //
+// OUTPUT FUNCTIONS //
 
 FILE* crear_archivo_xyz(int bloque) {
     char nombre[64];
@@ -116,14 +116,14 @@ void Gnuplot_Rg(int bloques) {
         "set style line 1 lc rgb '#228B22' lw 2\n"
     );
 
-    // >>> Correcto: calcular rango ANTES del output y plot <<<
+    // >>> Compute the range before output and plotting <<<
     fprintf(pfileout,
         "stats 'results/Variables_%05d.dat' using 4 nooutput\n"
         "set yrange [STATS_min*0.9:STATS_max*1.1]\n",
         bloques
     );
 
-    // >>> Después ya viene el output y el plot <<<
+    // >>> Set output and plot after defining the range <<<
     fprintf(pfileout,
         "set output 'results/Radio_giro.png'\n"
         "plot \\\n"
@@ -167,13 +167,13 @@ void Gnuplot_L_eff(int bloques) {
         "set style line 1 lc rgb '#228B22' lw 2\n"
     );
 
-    // >>> Correcto: calcular rango ANTES del output y plot <<<
+    // >>> Compute the range before output and plotting <<<
     fprintf(pfileout,
         "stats 'results/Variables_%05d.dat' using 4 nooutput\n",
         bloques
     );
 
-    // >>> Después ya viene el output y el plot <<<
+    // >>> Set output and plot after defining the range <<<
     fprintf(pfileout,
         "set output 'results/L_eff.png'\n"
         "plot \\\n"
@@ -363,12 +363,12 @@ void crear_script_vmd(int N_bloques) {
         exit(1);
     }
 
-    // Cargar archivos XYZ
+    // Load XYZ files
     fprintf(f, "mol new results/Data_00001.xyz type xyz first 0 last 0 step 1 waitfor all\n");
     for (int i = 2; i <= N_bloques; i++)
         fprintf(f, "mol addfile results/Data_%05d.xyz type xyz first 0 last -1 step 1 waitfor all 0\n", i);
 
-    // Crear enlaces consecutivos
+    // Create consecutive bonds
     fprintf(f, "color Display Background white\n");
     fprintf(f, "topo clearbonds\n");
     fprintf(f, "for {set i 0} {$i < %d} {incr i} {\n", N_particulas - 1);
@@ -377,19 +377,19 @@ void crear_script_vmd(int N_bloques) {
 
     fprintf(f, "mol delrep 0 0\n");
     fprintf(f, "mol delrep 0 0\n");
-    // Licorice para todos los enlaces
+    // Licorice representation for all bonds
     fprintf(f, "mol representation Licorice 0.05 0.2 12.0\n");
     fprintf(f, "mol color ColorID 1\n");
     fprintf(f, "mol selection all\n");
     fprintf(f, "mol addrep 0\n");
 
-    // CPK para partículas tipo R
+    // CPK representation for R particles
     fprintf(f, "mol representation CPK 0.7 0.2\n");
     fprintf(f, "mol color ColorID 1\n");
     fprintf(f, "mol selection {type R}\n");
     fprintf(f, "mol addrep 0\n");
 
-    // CPK para partículas tipo B
+    // CPK representation for B particles
     fprintf(f, "mol representation CPK 0.7 0.2\n");
     fprintf(f, "mol color ColorID 0\n");
     fprintf(f, "mol selection {type B}\n");
@@ -401,7 +401,7 @@ void crear_script_vmd(int N_bloques) {
     fprintf(f, "$sel delete\n");
 
     // -------------------------------
-    // Animación
+    // Animation
     // -------------------------------
     fprintf(f, "animate goto 0\n");
     fprintf(f, "animate style Loop\n");
@@ -409,7 +409,7 @@ void crear_script_vmd(int N_bloques) {
     fprintf(f, "animate forward\n");
 
     fclose(f);
-    printf("Script VMD 'ver_polimero.vmd' creado correctamente.\n");
+    printf("VMD script 'ver_polimero.vmd' created.\n");
 }
 
 

@@ -1,21 +1,21 @@
 #include "../include/polymer_md.h"
 
-// DECLARACIÓN DE VARIABLES AUXILIARES GLOBALES //
+// GLOBAL HELPER VARIABLES //
 
 unsigned int irr[256];
 unsigned int ir1;
 unsigned char ind_ran, ig1, ig2, ig3;
 
 
-// FUNCIONES DE INICIALIZACION DE VARIABLES GLOBALES //
+// FUNCIONES DE INICIALIZACION DE GLOBAL VARIABLES //
 
-// Inicializa un polímero lineal con ángulos y dihedrales globales
+// Initialize a linear polymer with global angle and dihedral parameters
 
 void Inicializar(void) {
     MAKE_DIR("results");
     Ini_N_Rand(time(NULL));
     m = 1.0;
-    k = 100.0; // 1000.0 o 50.0
+    k = 100.0; // 1000.0 or 50.0
     KbT = 1.0; // 1.0
     b = 1.0;  // 1.0
     gamma_DP = 1.0;
@@ -32,10 +32,10 @@ void Inicializar(void) {
 	permitivity = 0.0;
 	Q_ct = 0.0; 
 
-	kb = 50.0; // 100 o 20.0
+	kb = 50.0; // 100 or 20.0
     theta_0 = PI - 100.0 * PI/180; // 110.0
 
-	kb_dih = 0.0; // 50.0 o 10.0
+	kb_dih = 0.0; // 50.0 or 10.0
     phi_0 = 0.0 * PI / 180; // 60.0
     mult = 1;
 
@@ -75,7 +75,7 @@ void Inicializar(void) {
 }
 
 
-// FUNCIONES DE CALCULO VECTORIAL //
+// VECTOR OPERATIONS //
 
 double modulo(Vector r){
     return sqrt(r.x*r.x + r.y* r.y + r.z* r.z);
@@ -149,11 +149,11 @@ Vector CDM_uniforme(Vector* r, int N) {
 }
 
 double theta(Vector r1, Vector r2){
-    //Devuelve angulo entre 2 vectores en rads entiendo
+    //Return the angle between two vectors in radians
     return acos(Pesc_Norm(r1,r2));
 }
 
-// FUNCIONES DE NUMEROS ALEATORIOS //
+// FUNCIONES DE RANDOM NUMBERS //
 
 void Ini_N_Rand(int Seed) {
 

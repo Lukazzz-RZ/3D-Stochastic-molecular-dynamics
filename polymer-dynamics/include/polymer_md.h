@@ -3,7 +3,7 @@
 #define POLYMER_MD_H
 
 // Libraries
-#define _CRT_SECURE_NO_WARNINGS // Para VS 2022 (si usais otro entorno no creo que os dé problemas)
+#define _CRT_SECURE_NO_WARNINGS // MSVC secure CRT configuration
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
@@ -23,7 +23,7 @@
 //#define COMPLEXMODEL
 
 
-// FORMATO DE TRABAJO
+// SIMULATION MODE
 typedef struct {
 	double x;
 	double y;
@@ -41,7 +41,7 @@ typedef struct {
 
 typedef Vector(*FuncionFuerzaExtremo)(Particula, Particula);
 typedef Vector(*FuncionFuerzaIntermedio)(Particula, Particula, Particula);
-// NUMEROS ALEATORIOS
+// RANDOM NUMBERS
 
 #define NormRANu ((1.0 / 4294967296.0))
 extern unsigned int irr[256];
@@ -51,14 +51,14 @@ double N_Rand(void);
 double N_Rand_Gauss(); 
 void Ini_N_Rand(int SEMILLA);
 
-//CONSTANTES DEL PROGRAMA Y TIPOS
+//PROGRAM CONSTANTS AND TYPES
 
 #define PI acos(-1.0)
 #define N_bins 50
 # define N_particulas 32
 
 
-// VARIABLES GLOBALES
+// GLOBAL VARIABLES
 
 extern Particula P[N_particulas];
 extern double k;
@@ -85,7 +85,7 @@ extern double theta_0;
 extern double kb_dih;
 extern double phi_0;
 extern int mult;
-// FUNCIONES
+// FUNCTIONS
 
 void Inicializar(void);
 double modulo(Vector r);

@@ -1,6 +1,6 @@
 #include "../include/polymer_md.h"
 
-// DECLARACIÓN DE VARIABLES FISICAS GLOBALES //
+// GLOBAL PHYSICAL VARIABLES //
 Particula P[N_particulas];
 double k;
 double b;
@@ -27,7 +27,7 @@ double kb_dih;
 double phi_0;
 int mult;
 
-// FUNCIONES DE ENERGIA //
+// ENERGY FUNCTIONS //
 
 double Potencial_Extremo(Particula P1, Particula P2) {
 
@@ -45,7 +45,7 @@ double Potencial_Extremo(Particula P1, Particula P2) {
 
     double V_LJ= Potencial_LennardJones(P1);
 	double V_Coul = Potencial_Coulomb(P1);
-	V_externo += 2 * (V_LJ + V_Coul); // Compensar el factor 1/2
+	V_externo += 2 * (V_LJ + V_Coul); // Compensate for the factor of 1/2
 
     #endif
 
@@ -76,7 +76,7 @@ double Potencial_Intermedio(Particula P_ant, Particula P, Particula P_sig) {
 
     double V_LJ= Potencial_LennardJones(P);
     double V_Coul = Potencial_Coulomb(P);
-    V_externo += 2 * (V_LJ + V_Coul); // Compensar el factor 1/2
+    V_externo += 2 * (V_LJ + V_Coul); // Compensate for the factor of 1/2
 
     #endif
 
@@ -84,12 +84,12 @@ double Potencial_Intermedio(Particula P_ant, Particula P, Particula P_sig) {
 }
 
 double Potencial_LennardJones(Particula pi){
-    //Potencial que observa la partícula pi por el resto de las pj
+    //Potential experienced by particle pi due to other particles pj
     double V_Aux = 0;
     double r;
     for (int j=0; j<N_particulas; j++){
         r=modulo(resta(pi.pos,P[j].pos));
-            if(r >=rc ) //Agilizar cálculos
+            if(r >=rc ) //Reduce computational cost
             V_Aux += 4*eps*(pow(sigma/r,12)-pow(sigma/r,6));
     }
     return V_Aux;
@@ -103,7 +103,7 @@ double Potencial_Coulomb(Particula Pi) {
         for (int j = 0; j < N_particulas; j++) {
             r = modulo(resta(Pi.pos, P[j].pos));
 
-            if (r != 0 && P[j].q != 0) //Es decir, no es la misma partícula y la carga es distinta de 0
+            if (r != 0 && P[j].q != 0) //Exclude self-interactions and zero charges
                 V_Aux += P[j].q * Pi.q / r;
         }
         return permitivity*V_Aux;
@@ -139,9 +139,9 @@ double Potencial_Dihedral(Particula P1, Particula P2, Particula P3, Particula P4
 }
 
 
-////// FUNCIONES DE FUERZA ///////
+////// FORCE FUNCTIONS ///////
 
-//   FUERZAS ELÁSTICAS DEL ENLACE
+//   ELASTIC BOND FORCES
 
 Vector Fuerza_ElasticaExtremo(Particula P1, Particula P2) {
 
@@ -199,7 +199,7 @@ Vector Fuerza_ElasticaIntermedio(Particula Pant, Particula P, Particula Psig) {
     return F;
 }
 
-// BENDING Y TORSION //
+// BENDING AND TORSION //
 
 void Fuerza_Bending(Particula Pant, Particula P, Particula Psig, Vector F[3])
 {
@@ -232,38 +232,38 @@ void Fuerza_Bending(Particula Pant, Particula P, Particula Psig, Vector F[3])
         double c1 = dVdt / (a_len * sin_t);
         double c3 = dVdt / (b_len * sin_t);
 
-        // Fuerza en Particula anterior (Pant)
+        // Force on preceding particle (Pant)
         F1.x = c1 * (b_hat.x - cos_t * a_hat.x);
         F1.y = c1 * (b_hat.y - cos_t * a_hat.y);
         F1.z = c1 * (b_hat.z - cos_t * a_hat.z);
 
-        // Fuerza en Particula siguiente (Psig)
+        // Force on following particle (Psig)
         F3.x = c3 * (a_hat.x - cos_t * b_hat.x);
         F3.y = c3 * (a_hat.y - cos_t * b_hat.y);
         F3.z = c3 * (a_hat.z - cos_t * b_hat.z);
     }
 
-    // Fuerza en la partícula central
+    // Force on the central particle
     Vector F2;
     F2.x = -(F1.x + F3.x);
     F2.y = -(F1.y + F3.y);
     F2.z = -(F1.z + F3.z);
 
-    // Guardar en array de salida
-    F[0] = F1;  // fuerza en Pant
-    F[1] = F2;  // fuerza en P
-    F[2] = F3;  // fuerza en Psig
+    // Store in output array
+    F[0] = F1;  // Force on Pant
+    F[1] = F2;  // Force on P
+    F[2] = F3;  // Force on Psig
 }
 
 void Fuerza_Dihedral(Particula P1, Particula P2, Particula P3, Particula P4, Vector F[4]) {
-    // ----- Vectores de enlace -----
+    // ----- Bond vectors -----
     Vector b1 = resta(P2.pos, P1.pos);
     Vector b2 = resta(P3.pos, P2.pos);
     Vector b3 = resta(P4.pos, P3.pos);
 
-    // ----- Vectores normales -----
-    Vector c1 = Pvect(b1, b2); // normal al plano P1-P2-P3
-    Vector c2 = Pvect(b2, b3); // normal al plano P2-P3-P4
+    // ----- Normal vectors -----
+    Vector c1 = Pvect(b1, b2); // Normal to plane P1-P2-P3
+    Vector c2 = Pvect(b2, b3); // Normal to plane P2-P3-P4
 
     double norm_c1 = modulo(c1);
     double norm_c2 = modulo(c2);
@@ -277,13 +277,13 @@ void Fuerza_Dihedral(Particula P1, Particula P2, Particula P3, Particula P4, Vec
 
     Vector b2_hat = Normalize(b2);
 
-    // ----- Ángulo diedro -----
+    // ----- Dihedral angle -----
     double phi = atan2(modulo(Pvect(c1, c2)) * (Pesc_NoNorm(b2_hat, Pvect(c1, c2)) > 0 ? 1 : -1),
         Pesc_NoNorm(c1, c2));
 
     double dVdphi = kb_dih * mult * sin(mult * phi - phi_0);
 
-    // ----- Fuerzas -----
+    // ----- Forces -----
     Vector t1 = Scalar_mult(Pvect(b2_hat, c1), 1.0 / (norm_c1 * norm_c1));
     Vector t4 = Scalar_mult(Pvect(b2_hat, c2), 1.0 / (norm_c2 * norm_c2));
 
@@ -303,7 +303,7 @@ void Fuerza_Dihedral(Particula P1, Particula P2, Particula P3, Particula P4, Vec
 
 
 
-// TERMINOS EXTRA DE FUERZAS
+// ADDITIONAL FORCE TERMS
 
 Vector Fuerza_LennardJones(Particula pi) {
 
@@ -313,7 +313,7 @@ Vector Fuerza_LennardJones(Particula pi) {
 
     for (int j = 0; j < N_particulas; j++) {
 
-        if (j == pi.idx) continue;   // <-- así evitas self-interaction
+        if (j == pi.idx) continue;   // <-- Avoid self-interaction
 
         Vector rij = resta(pi.pos, P[j].pos);
         double r = modulo(rij);
@@ -339,7 +339,7 @@ Vector Fuerza_Coulomb(Particula Pi) {
 
     for (int j = 0; j < N_particulas; j++) {
 
-        if (j == Pi.idx) continue;  // <-- DE NUEVO, EVITA SELF
+        if (j == Pi.idx) continue;  // <-- Avoid self-interaction
 
         if (P[j].q == 0.0) continue;
 
@@ -358,7 +358,7 @@ Vector Fuerza_Coulomb(Particula Pi) {
     return F;
 }
 
-// CALCULOS DINAMICOENERGETICOS DE POLIMERO //
+// POLYMER DYNAMICS AND ENERGY //
 
 void Calcular_fuerzas(Vector* F, Particula* P) {
 
@@ -368,7 +368,7 @@ void Calcular_fuerzas(Vector* F, Particula* P) {
         F[i].z = 0.0;
     }
 
-    // ELASTICAS
+    // ELASTIC FORCES
     if (N_particulas > 1) {
         Vector Fe0 = Fuerza_ElasticaExtremo(P[0], P[1]);
         F[0].x += Fe0.x; F[0].y += Fe0.y; F[0].z += Fe0.z;
@@ -414,18 +414,18 @@ void Calcular_fuerzas(Vector* F, Particula* P) {
         F[i - 1].x += Fb2[2].x;
         F[i - 1].y += Fb2[2].y;
 		F[i - 1].z += Fb2[2].z;*/
-		//printf("fuerza bend particula %d: %f %f %f\n", i, Fb1[1].x + Fb2[1].x, Fb1[1].y + Fb2[1].y, Fb1[1].z + Fb2[1].z);
+		//printf("Particle bending force %d: %f %f %f\n", i, Fb1[1].x + Fb2[1].x, Fb1[1].y + Fb2[1].y, Fb1[1].z + Fb2[1].z);
 #endif
     }
 
-    // EXTERNAS (SOLO SE APLICA AL EXTREMO)
+    // EXTERNAL FORCES (APPLIED AT THE END ONLY)
     F[N_particulas - 1].x += Fext.x;
     F[N_particulas - 1].y += Fext.y;
     F[N_particulas - 1].z += Fext.z;
 
 #ifdef COMPLEXMODEL
 
-	// LENNARD-JONES Y COULOMB
+	// LENNARD-JONES AND COULOMB
     for (int i = 0; i < N_particulas; i++) {
         Vector FLJ = Fuerza_LennardJones(P[i]);
         F[i].x += FLJ.x;
@@ -438,11 +438,11 @@ void Calcular_fuerzas(Vector* F, Particula* P) {
         F[i].z += FCl.z;
     }
 
-	// DIHEDRALES
+	// DIHEDRAL FORCES
     for (int i = 1; i < N_particulas - 2; i++) {
         Vector fdih1[4];
 
-        // Dihedral hacia adelante
+        // Forward dihedral
         Fuerza_Dihedral(P[i - 1], P[i], P[i + 1], P[i + 2], fdih1);
         for (int j = 0; j < 4; j++) {
             F[i - 1 + j].x += fdih1[j].x;
@@ -451,31 +451,31 @@ void Calcular_fuerzas(Vector* F, Particula* P) {
         }
 
         //Vector fdih2[4];
-        //// Dihedral hacia atrás (invertido)
+        //// Backward (reversed) dihedral
         //Fuerza_Dihedral(P[i + 2], P[i + 1], P[i], P[i - 1], fdih2);
         //for (int j = 0; j < 4; j++) {
         //    F[i + 2 - j].x += fdih2[j].x;
         //    F[i + 2 - j].y += fdih2[j].y;
         //    F[i + 2 - j].z += fdih2[j].z;
-        //    //printf("fuerza dih particula %d: %f %f %f\n", i, fdih1[j].x + fdih2[3-j].x, fdih1[j].y + fdih2[3-j].y, fdih1[j].z + fdih2[3-j].z);
+        //    //printf("Particle dihedral force %d: %f %f %f\n", i, fdih1[j].x + fdih2[3-j].x, fdih1[j].y + fdih2[3-j].y, fdih1[j].z + fdih2[3-j].z);
         //}
         }
 		
 
-    // Contribucion de cada fuerza al total sobre cada particula
+    // Sum force contributions on each particle
 
 
 #endif
 }
 
 void Actualizar_Energias(Particula* P) {
-    // ----- Energía cinética -----
+    // ----- Kinetic energy -----
     for (int j = 0; j < N_particulas; j++) {
         double v2 = modulo(P[j].vel) * modulo(P[j].vel);
         P[j].Ecin = 0.5 * m * v2;
     }
 
-    // ----- Energía de enlaces -----
+    // ----- Bond energy -----
     for (int j = 0; j < N_particulas; j++) {
         if (j == 0) {
             P[j].Epot = 0.5 * Potencial_Extremo(P[j], P[j + 1]);
@@ -489,7 +489,7 @@ void Actualizar_Energias(Particula* P) {
     }
 
     #ifdef COMPLEXMODEL
-    // ----- Energía de bending -----
+    // ----- Bending energy -----
     for (int j = 1; j < N_particulas - 1; j++) {
         double Vb = Potencial_Bending(P[j - 1], P[j], P[j + 1]);
         P[j].Epot += 0.3334 * Vb;     
@@ -497,7 +497,7 @@ void Actualizar_Energias(Particula* P) {
         P[j + 1].Epot += 0.3333 * Vb;
     }
 
-    // ----- Energía de dihedral -----
+    // ----- Dihedral energy -----
     for (int j = 1; j < N_particulas - 2; j++) {
         double Vd = Potencial_Dihedral(P[j - 1], P[j], P[j + 1], P[j + 2]);
         P[j].Epot += 0.25 * Vd;     
@@ -506,7 +506,7 @@ void Actualizar_Energias(Particula* P) {
         P[j + 2].Epot += 0.25 * Vd;
     }
     
-    // ----- Energía de LJ y Coulomb -----
+    // ----- Lennard-Jones and Coulomb energy -----
     for (int j = 0; j < N_particulas; j++) {
         double V_LJ = Potencial_LennardJones(P[j]);
         double V_Coul = Potencial_Coulomb(P[j]);
@@ -518,7 +518,7 @@ void Actualizar_Energias(Particula* P) {
 }
 
 
-// MAGNITUDES DEL POLIMERO
+// POLYMER OBSERVABLES
 
 double Radio_giro(Particula* P) {
 
@@ -544,7 +544,7 @@ double Radio_giro(Particula* P) {
 }
 
 double Longitud_efectiva(Particula* P, int norm) {
-	double L = (resta(P[N_particulas - 1].pos, P[0].pos)).x; // PREPARADO PARA FUERZAS EN X, PENDIENTE DE GENERALIZAR
+	double L = (resta(P[N_particulas - 1].pos, P[0].pos)).x; // End-to-end displacement along x (the applied force direction)
     if (norm == 0) {
         return L/(N_particulas-1)/b;
 	}

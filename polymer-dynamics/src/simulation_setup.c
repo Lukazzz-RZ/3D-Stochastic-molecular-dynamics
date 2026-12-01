@@ -1,13 +1,13 @@
 #include "../include/polymer_md.h"
 
-// DECLARACIÓN DE VARIABLES AUXILIARES GLOBALES //
+// GLOBAL HELPER VARIABLES //
 
 unsigned int irr[256];
 unsigned int ir1;
 unsigned char ind_ran, ig1, ig2, ig3;
 
 
-// FUNCIONES DE INICIALIZACION DE VARIABLES GLOBALES //
+// FUNCIONES DE INICIALIZACION DE GLOBAL VARIABLES //
 
 void Inicializar(void) {
     MAKE_DIR("results");
@@ -72,7 +72,7 @@ void Inicializar(void) {
     }
 }
 
-// FUNCIONES DE CALCULO VECTORIAL //
+// VECTOR OPERATIONS //
 
 double modulo(Vector r){
     return sqrt(r.x*r.x + r.y* r.y + r.z* r.z);
@@ -138,11 +138,11 @@ Vector CDM_uniforme(Vector* r, int N) {
 }
 
 double theta(Vector r1, Vector r2){
-    //Devuelve angulo entre 2 vectores en rads entiendo
+    //Return the angle between two vectors in radians
     return acos(Pesc_Norm(r1,r2));
 }
 
-// FUNCIONES DE NUMEROS ALEATORIOS //
+// FUNCIONES DE RANDOM NUMBERS //
 
 void Ini_N_Rand(int Seed) {
 
