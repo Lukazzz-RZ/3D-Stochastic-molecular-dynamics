@@ -176,7 +176,7 @@ Main checks:
 - Total energy stabilizes statistically over long simulations.
 - The position and velocity distributions are compatible with theoretical predictions.
 
-![Harmonic oscillator energy](../figures/harmonic_oscillator_energy.png)
+![Harmonic oscillator energy](../figures/harmonic_oscillator_energy_en.svg)
 
 This validation step is important before moving to more complex potentials.
 
@@ -194,7 +194,7 @@ V(x) = A (x^2 - 1)^2
 
 This system is useful for studying thermally activated transitions. Noise allows the particle to jump from one well to the other.
 
-![Double-well trajectory](../figures/double_well_trajectory.png)
+![Double-well trajectory](../figures/double_well_trajectory_en.svg)
 
 Main quantities analyzed:
 
@@ -213,7 +213,7 @@ The particle distribution depends strongly on temperature, friction, and barrier
 
 At low temperature, the particle tends to remain trapped in one well for longer times. At higher temperature, transitions become more frequent.
 
-![Double-well distribution](../figures/double_well_distribution.png)
+![Double-well distribution](../figures/double_well_distribution_en.svg)
 
 This allows the simulation to capture the relationship between thermal noise and barrier crossing.
 
@@ -255,7 +255,7 @@ Consequences:
 
 For small forces, the occupation probability can be approximated by a sigmoid-like expression.
 
-![External force in double-well potential](../figures/double_well_external_force.png)
+![External force in double-well potential](../figures/double_well_external_force_en.svg)
 
 This part connects stochastic simulation with equilibrium statistical mechanics.
 
@@ -376,7 +376,7 @@ k = 10.0 or 100.0
 dt = 1e-2
 ```
 
-![Radius of gyration simulation](../figures/polymer_radius_gyration_simulation.png)
+![Radius of gyration simulation](../figures/polymer_radius_gyration_simulation_en.svg)
 
 The results show the expected dependence of chain size on the number of particles and bond properties.
 
@@ -392,7 +392,7 @@ The main sweeps are:
 - Equilibrium bond length `b`
 - Number of particles `N`
 
-![Polymer parameter sweep](../figures/polymer_parameter_sweep.png)
+![Polymer parameter sweep](../figures/polymer_parameter_sweep_en.svg)
 
 These sweeps help verify how microscopic model parameters affect macroscopic chain observables.
 
@@ -412,7 +412,7 @@ L(F) / L_nat = coth(Fb / kBT) - kBT / (Fb)
 
 For elastic bonds, an additional correction appears due to bond stretching.
 
-![Polymer force-extension behavior](../figures/polymer_force_extension.png)
+![Polymer force-extension behavior](../figures/polymer_force_extension_en.svg)
 
 This allows comparison between:
 

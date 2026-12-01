@@ -47,7 +47,7 @@ FILE* crear_archivo_variables(int bloque, const char* cabecera) {
 
 void Escribir_buffer(FILE* f, double* buffer) {
     if (!f) {
-        fprintf(stderr, "Error: fichero no abierto en escribir_buffer.\n");
+        fprintf(stderr, "Error: output file is not open in escribir_buffer.\n");
         return;
     }
 
@@ -66,7 +66,7 @@ void Gnuplot_EnerCons(int bloques) {
     fprintf(pfileout,
         "set terminal pngcairo size 1350,900 enhanced\n"
         "set xlabel 't'\n"
-        "set ylabel 'Energía'\n"
+        "set ylabel 'Energy'\n"
         "set grid\n"
         "set style line 1 lc rgb '#dd181f' lw 2 lt 1\n"
         "set style line 2 lc rgb '#0060ad' lw 2 lt 1\n"
@@ -83,9 +83,9 @@ void Gnuplot_EnerCons(int bloques) {
             "'%s' using 1:2 with lines ls 1 %s,\\\n" // Ecin
             "'%s' using 1:3 with lines ls 2 %s,\\\n" // Epot
             "'%s' using 1:($2+$3) with lines ls 3 %s",  // Etotal = Ecin + Epot
-            nombre_fich, (b == 1 ? "title 'E. cinética (promedio)'" : "notitle"),
-            nombre_fich, (b == 1 ? "title 'E. potencial (promedio)'" : "notitle"),
-            nombre_fich, (b == 1 ? "title 'E. total (promedio)'" : "notitle")
+            nombre_fich, (b == 1 ? "title 'Mean kinetic energy'" : "notitle"),
+            nombre_fich, (b == 1 ? "title 'Mean potential energy'" : "notitle"),
+            nombre_fich, (b == 1 ? "title 'Mean total energy'" : "notitle")
         );
 
         if (b < bloques)
@@ -98,7 +98,7 @@ void Gnuplot_EnerCons(int bloques) {
     fclose(pfileout);
 
     system("gnuplot -persist Ener_Cons.plt");
-    printf("Grafica de energias generadas con exito.\n");
+    printf("Energy plot generated.\n");
 }
 
 void Gnuplot_Rg(int bloques) {
@@ -111,7 +111,7 @@ void Gnuplot_Rg(int bloques) {
     fprintf(pfileout,
         "set terminal pngcairo size 1350,900 enhanced\n"
         "set xlabel 't'\n"
-        "set ylabel 'Rg (promedio)'\n"
+        "set ylabel 'Mean Rg'\n"
         "set grid\n"
         "set style line 1 lc rgb '#228B22' lw 2\n"
     );
@@ -136,7 +136,7 @@ void Gnuplot_Rg(int bloques) {
         fprintf(pfileout,
             "'%s' using 1:4 with lines ls 1 %s",
             nombre_fich,
-            (b == 1 ? "title 'Rg (promedio)'" : "notitle")
+            (b == 1 ? "title 'Mean Rg'" : "notitle")
         );
 
         if (b < bloques)
@@ -149,7 +149,7 @@ void Gnuplot_Rg(int bloques) {
     fclose(pfileout);
 
     system("gnuplot -persist Rg.plt");
-    printf("Grafica del radio de giro generada con exito.\n");
+    printf("Radius of gyration plot generated.\n");
 }
 
 void Gnuplot_L_eff(int bloques) {
@@ -162,7 +162,7 @@ void Gnuplot_L_eff(int bloques) {
     fprintf(pfileout,
         "set terminal pngcairo size 1350,900 enhanced\n"
         "set xlabel 't'\n"
-        "set ylabel 'Longitud normalizada (promedio)'\n"
+        "set ylabel 'Mean normalized length'\n"
         "set grid\n"
         "set style line 1 lc rgb '#228B22' lw 2\n"
     );
@@ -186,7 +186,7 @@ void Gnuplot_L_eff(int bloques) {
         fprintf(pfileout,
             "'%s' using 1:6 with lines ls 1 %s",
             nombre_fich,
-            (b == 1 ? "title 'Longitud normalizada (promedio)'" : "notitle")
+            (b == 1 ? "title 'Mean normalized length'" : "notitle")
         );
 
         if (b < bloques)
@@ -199,7 +199,7 @@ void Gnuplot_L_eff(int bloques) {
     fclose(pfileout);
 
     system("gnuplot -persist L_eff.plt");
-    printf("Grafica de longitud efectiva generada con exito.\n");
+    printf("Effective length plot generated.\n");
 }
 
 void Ajuste_L_eff_en_Fx() {
@@ -215,7 +215,7 @@ void Ajuste_L_eff_en_Fx() {
     fprintf(pfileout,
         "set terminal pngcairo size 1350,900 enhanced font 'Arial,14'\n"
         "set output 'results/L_eff_vs_Fx.png'\n"
-        "set title 'Longitud Efectiva vs Fx'\n"
+        "set title 'Effective length vs Fx'\n"
         "set xlabel 'Fx'\n"
         "set ylabel 'L_{eff}'\n"
         "set grid\n"
@@ -228,7 +228,7 @@ void Ajuste_L_eff_en_Fx() {
         "# Funcion de ajuste Langevin\n"
         "f_ajuste(Fx) = (coth(%f * Fx) - 1/(%f * Fx) + Fx/%f)\n"
         "\n"
-        "plot f_ajuste(x) with lines lw 2 lc rgb '#00aa00' title 'Teoria Langevin', \\\n"
+        "plot f_ajuste(x) with lines lw 2 lc rgb '#00aa00' title 'Langevin theory', \\\n"
         "     'results/L_eff_vs_Fx.txt' using 1:2 with points pt 2 ps 3 lw 3 lc rgb '#dd181f' title 'N=4', \\\n"
         "     'results/L_eff_vs_Fx.txt' using 1:3 with points pt 1 ps 4 lw 3 lc rgb '#0060ad' title 'N=10', \\\n"
         "     'results/L_eff_vs_Fx.txt' using 1:4 with points pt 7 ps 1 lw 3 lc rgb '#FF8800' title 'N=30'\n",
@@ -238,7 +238,7 @@ void Ajuste_L_eff_en_Fx() {
     fclose(pfileout);
     system("gnuplot L_eff_ajuste_Fx.plt");
 
-    printf("Grafica generada: results/L_eff_vs_Fx.png\n");
+    printf("Plot generated: results/L_eff_vs_Fx.png\n");
 }
 
 
@@ -257,7 +257,7 @@ void Ajuste_Rg_en_N() {
     fprintf(pfileout,
         "set terminal pngcairo size 1350,900 enhanced font 'Arial,14'\n"
         "set output 'results/Rg_vs_N.png'\n"
-        "set title 'Radio de giro vs N'\n"
+        "set title 'Radius of gyration vs N'\n"
         "set xlabel 'N'\n"
         "set ylabel 'Rg^2'\n"
         "set grid\n"
@@ -268,15 +268,15 @@ void Ajuste_Rg_en_N() {
         "\n"
         "plot 'results/Rg_vs_N.txt' using 1:2 with points pt 2 ps 3 lw 3 lc rgb '#dd181f' title '<Rg^2>', \\\n"
         "     'results/Rg_vs_N.txt' using 1:3 with points pt 1 ps 3 lw 3 lc rgb '#9900FF' title '<Rg>^2', \\\n"
-        "     f_ajuste(x) with lines lw 2 lc rgb '#0060ad' title 'Dependencia Teorica', \\\n"
-        "     f_teorica(x) with lines lw 2 lc rgb '#00aa00' title 'Dependencia Aproximada'\n",
+        "     f_ajuste(x) with lines lw 2 lc rgb '#0060ad' title 'Theoretical dependence', \\\n"
+        "     f_teorica(x) with lines lw 2 lc rgb '#00aa00' title 'Approximate dependence'\n",
         l2, b * b
     );
 
     fclose(pfileout);
     system("gnuplot Rg_ajuste_N.plt");
 
-    printf("Grafica generada: results/Rg_vs_N.png\n");
+    printf("Plot generated: results/Rg_vs_N.png\n");
 }
 
 void Ajuste_Rg_en_k() {
@@ -294,7 +294,7 @@ void Ajuste_Rg_en_k() {
     fprintf(pfileout,
         "set terminal pngcairo size 1350,900 enhanced font 'Arial,14'\n"
         "set output 'results/Rg_vs_ke.png'\n"
-        "set title 'Radio de giro vs k'\n"
+        "set title 'Radius of gyration vs k'\n"
         "set xlabel 'k'\n"
         "set ylabel 'Rg^2'\n"
         "set grid\n"
@@ -305,8 +305,8 @@ void Ajuste_Rg_en_k() {
         "\n"
         "plot 'results/Rg_vs_ke.txt' using 1:2 with points pt 2 ps 3 lw 3 lc rgb '#dd181f' title '<Rg^2>', \\\n"
         "     'results/Rg_vs_ke.txt' using 1:3 with points pt 1 ps 3 lw 3 lc rgb '#0060ad' title '<Rg>^2', \\\n"
-        "     f_ajuste(x) with lines lw 2 lc rgb '#0060ad' title 'Dependencia Teorica', \\\n"
-        "     f_teorica(x) with lines lw 2 lc rgb '#00aa00' title 'Dependencia Aproximada'\n",
+        "     f_ajuste(x) with lines lw 2 lc rgb '#0060ad' title 'Theoretical dependence', \\\n"
+        "     f_teorica(x) with lines lw 2 lc rgb '#00aa00' title 'Approximate dependence'\n",
         b4, b2, beta, beta, b2, beta,
         N_particulas, N_particulas,
         b2, N_particulas, N_particulas
@@ -315,7 +315,7 @@ void Ajuste_Rg_en_k() {
     fclose(pfileout);
     system("gnuplot Rg_ajuste_ke.plt");
 
-    printf("Grafica generada: results/Rg_vs_ke.png\n");
+    printf("Plot generated: results/Rg_vs_ke.png\n");
 }
 
 void Ajuste_Rg_en_b() {
@@ -331,7 +331,7 @@ void Ajuste_Rg_en_b() {
     fprintf(pfileout,
         "set terminal pngcairo size 1350,900 enhanced font 'Arial,14'\n"
         "set output 'results/Rg_vs_b.png'\n"
-        "set title 'Radio de giro vs b'\n"
+        "set title 'Radius of gyration vs b'\n"
         "set xlabel 'b'\n"
         "set ylabel 'Rg^2'\n"
         "set grid\n"
@@ -343,8 +343,8 @@ void Ajuste_Rg_en_b() {
         "\n"
         "plot 'results/Rg_vs_b.txt' using 1:2 with points pt 2 ps 3 lw 3 lc rgb '#dd181f' title '<Rg^2>', \\\n"
         "     'results/Rg_vs_b.txt' using 1:3 with points pt 1 ps 3 lw 3 lc rgb '#0060ad' title '<Rg>^2', \\\n"
-        "     f_ajuste(x) with lines lw 2 lc rgb '#0060ad' title 'Dependencia Teorica', \\\n"
-        "     f_teorica(x) with lines lw 2 lc rgb '#00aa00' title 'Dependencia Aproximada'\n",
+        "     f_ajuste(x) with lines lw 2 lc rgb '#0060ad' title 'Theoretical dependence', \\\n"
+        "     f_teorica(x) with lines lw 2 lc rgb '#00aa00' title 'Approximate dependence'\n",
         beta, k, beta, k, beta, k,
         N_particulas, N_particulas,
         N_particulas, N_particulas
@@ -353,7 +353,7 @@ void Ajuste_Rg_en_b() {
     fclose(pfileout);
     system("gnuplot Rg_ajuste_b.plt");
 
-    printf("Grafica generada: results/Rg_vs_b.png\n");
+    printf("Plot generated: results/Rg_vs_b.png\n");
 }
 
 void crear_script_vmd(int N_bloques) {
