@@ -67,6 +67,17 @@ After building, run:
 
 This standalone example compares Euler, velocity Verlet and RK4 against the exact unit-frequency harmonic oscillator trajectory at time 4. It reports phase-space error, absolute energy error and observed convergence order over five step sizes. CTest checks the expected first-, second- and fourth-order convergence. The standalone deterministic benchmark runs independently of visualization tools.
 
+## Stochastic integrator benchmark
+
+The actual stochastic Euler, Verlet-style and RK2-style implementations can also be compared against harmonic Langevin equilibrium:
+
+```bash
+cmake --build build --target langevin_benchmark --parallel
+./build/langevin_benchmark > langevin_benchmark.csv
+```
+
+The test initializes 8,192 trajectories from the exact Gibbs distribution for unit mass, spring constant and thermal energy, and integrates to time 10 at four step sizes. Exact equilibrium gives ⟨x²⟩ = ⟨v²⟩ = 1 and ⟨xv⟩ = 0. The output contains endpoint moments, standard errors across trajectories and CPU time; the same seeded random stream is reused across methods for each step size. This diagnoses finite-step equilibrium preservation, not strong convergence or asymptotic invariant-measure order. The [benchmark workflow](.github/workflows/langevin.yml) exports the measured CSV.
+
 ## Further reading
 
 [Technical notes](docs/technical_notes.md) preserve the full original methodology, additional plots, analytical derivations and model extensions. The figures and videos illustrate the original numerical experiments.

@@ -1,0 +1,22 @@
+name: Stochastic integrator benchmark
+on:
+  push:
+    paths:
+      - "examples/langevin_benchmark.c"
+      - "stochastic-1d/**"
+      - "CMakeLists.txt"
+      - ".github/workflows/langevin.yml"
+  pull_request:
+  workflow_dispatch:
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build --target langevin_benchmark --parallel
+      - run: ./build/langevin_benchmark > langevin_benchmark.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: harmonic-langevin-equilibrium
+          path: langevin_benchmark.csv
