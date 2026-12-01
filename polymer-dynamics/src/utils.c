@@ -157,7 +157,8 @@ double theta(Vector r1, Vector r2){
 
 void Ini_N_Rand(int Seed) {
 
-    int INI, FACTOR, SUM, i;
+    unsigned int INI, FACTOR, SUM;
+    int i;
 
     INI = Seed;
     FACTOR = 67397;
@@ -194,7 +195,10 @@ double N_Rand_AB(double a, double b) {
 }
 
 double N_Rand_Gauss() {
-    return -sqrt(-2.0 * log(N_Rand())) * cos(2.0 * PI * N_Rand());
+    double u1 = N_Rand();
+    double u2 = N_Rand();
+    if (u1 <= 0.0) u1 = 1e-12;
+    return -sqrt(-2.0 * log(u1)) * cos(2.0 * PI * u2);
 }
 
 
