@@ -72,3 +72,7 @@ This standalone example compares Euler, velocity Verlet and RK4 against the exac
 [Technical notes](docs/technical_notes.md) preserve the full original methodology, additional plots, analytical derivations and model extensions. The figures and videos illustrate the original numerical experiments.
 
 [Stochastic dynamics source](stochastic-1d/src/) · [Polymer dynamics source](polymer-dynamics/src/) · [Videos](videos/)
+
+## Citation
+
+See [CITATION.cff](CITATION.cff) for software citation metadata.
