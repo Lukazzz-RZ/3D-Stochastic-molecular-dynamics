@@ -7,7 +7,7 @@ FILE* crear_archivo_xyz(int bloque) {
     sprintf(nombre, "results/Data_%05d.xyz", bloque);
     FILE* f = fopen(nombre, "w");
     if (!f) {
-        perror("Error al crear archivo xyz");
+        perror("Could not create XYZ file");
         exit(1);
     }
     return f;
@@ -37,7 +37,7 @@ FILE* crear_archivo_variables(int bloque, const char* cabecera) {
 
     FILE* file = fopen(nombre_fichero, "w");
     if (!file) {
-        perror("Error al crear el fichero de variables");
+        perror("Could not create observable data file");
         exit(1);
     }
     fprintf(file, "%s\n", cabecera);
@@ -59,7 +59,7 @@ void Escribir_buffer(FILE* f, double* buffer) {
 void Gnuplot_EnerCons(int bloques) {
     FILE* pfileout = fopen("Ener_Cons.plt", "w");
     if (!pfileout) {
-        perror("Error al crear Ener_Cons.plt");
+        perror("Could not create Ener_Cons.plt");
         return;
     }
 
@@ -104,7 +104,7 @@ void Gnuplot_EnerCons(int bloques) {
 void Gnuplot_Rg(int bloques) {
     FILE* pfileout = fopen("Rg.plt", "w");
     if (!pfileout) {
-        perror("Error al crear Rg.plt");
+        perror("Could not create Rg.plt");
         return;
     }
 
@@ -155,7 +155,7 @@ void Gnuplot_Rg(int bloques) {
 void Gnuplot_L_eff(int bloques) {
     FILE* pfileout = fopen("L_eff.plt", "w");
     if (!pfileout) {
-        perror("Error al crear L_eff.plt");
+        perror("Could not create L_eff.plt");
         return;
     }
 
@@ -208,7 +208,7 @@ void Ajuste_L_eff_en_Fx() {
 
     FILE* pfileout = fopen("L_eff_ajuste_Fx.plt", "w");
     if (!pfileout) {
-        perror("Error al crear L_eff_ajuste_Fx.plt");
+        perror("Could not create L_eff_ajuste_Fx.plt");
         return;
     }
 
@@ -222,7 +222,7 @@ void Ajuste_L_eff_en_Fx() {
         "set key bottom right\n"
         "set yrange [0:1.5]\n"
         "\n"
-        "# Definir coth para Gnuplot\n"
+        "# Define coth for Gnuplot\n"
         "coth(x) = cosh(x)/sinh(x)\n"
         "\n"
         "# Funcion de ajuste Langevin\n"
@@ -250,7 +250,7 @@ void Ajuste_Rg_en_N() {
 
     FILE* pfileout = fopen("Rg_ajuste_N.plt", "w");
     if (!pfileout) {
-        perror("Error al crear Rg_ajuste_N.plt");
+        perror("Could not create Rg_ajuste_N.plt");
         return;
     }
 
@@ -283,7 +283,7 @@ void Ajuste_Rg_en_k() {
 
     FILE* pfileout = fopen("Rg_ajuste_ke.plt", "w");
     if (!pfileout) {
-        perror("Error al crear Rg_ajuste_ke.plt");
+        perror("Could not create Rg_ajuste_ke.plt");
         return;
     }
 
@@ -322,7 +322,7 @@ void Ajuste_Rg_en_b() {
 
     FILE* pfileout = fopen("Rg_ajuste_b.plt", "w");
     if (!pfileout) {
-        perror("Error al crear Rg_ajuste_b.plt");
+        perror("Could not create Rg_ajuste_b.plt");
         return;
     }
 
@@ -359,7 +359,7 @@ void Ajuste_Rg_en_b() {
 void crear_script_vmd(int N_bloques) {
     FILE* f = fopen("ver_polimero.vmd", "w");
     if (!f) {
-        perror("Error al crear ver_polimero.vmd");
+        perror("Could not create ver_polimero.vmd");
         exit(1);
     }
 
