@@ -10,7 +10,9 @@ This C project connects numerical stochastic integration with equilibrium statis
 
 [![Build and numerical checks](https://github.com/Lukazzz-RZ/3D-Stochastic-molecular-dynamics/actions/workflows/build.yml/badge.svg)](https://github.com/Lukazzz-RZ/3D-Stochastic-molecular-dynamics/actions/workflows/build.yml)
 
-## Research questions
+## Models and numerical methods
+
+The one-dimensional model integrates the Langevin equation with linear friction and Gaussian thermal noise. The polymer module extends stochastic integration to interacting bead–spring chains.
 
 | Module | Physics and numerical methods |
 | --- | --- |
@@ -19,9 +21,11 @@ This C project connects numerical stochastic integration with equilibrium statis
 
 ## Representative results
 
+These English-annotated editions retain the original plots and numerical results. The historical PNGs remain in [`figures/`](figures/).
+
 ### Stochastic equilibrium and barrier crossing
 
-![Double-well position distribution](figures/double_well_distribution.png)
+![Double-well position distribution](figures/double_well_distribution_en.svg)
 
 The one-dimensional studies compare numerical energy statistics and equilibrium distributions with physical expectations, including barrier crossing and occupation bias under an external force.
 
@@ -29,7 +33,7 @@ The one-dimensional studies compare numerical energy statistics and equilibrium 
 
 | Radius of gyration | Force–extension behaviour |
 | --- | --- |
-| ![Radius of gyration](figures/polymer_radius_gyration_simulation.png) | ![Force-extension relation](figures/polymer_force_extension.png) |
+| ![Radius of gyration](figures/polymer_radius_gyration_simulation_en.svg) | ![Force-extension relation](figures/polymer_force_extension_en.svg) |
 
 For an ideal open chain of N particles with independent isotropic bonds of mean squared length l², the equilibrium prediction is
 
