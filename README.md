@@ -8,6 +8,8 @@ This C project connects numerical stochastic integration with equilibrium statis
 
 [View polymer simulation video](videos/base_model.mp4) · [Compare bending interactions](videos/base_vs_bending.mp4)
 
+[![Build and numerical checks](https://github.com/Lukazzz-RZ/3D-Stochastic-molecular-dynamics/actions/workflows/build.yml/badge.svg)](https://github.com/Lukazzz-RZ/3D-Stochastic-molecular-dynamics/actions/workflows/build.yml)
+
 ## Research questions
 
 | Module | Physics and numerical methods |
@@ -50,6 +52,16 @@ On Linux the executables are `build/stochastic_1d` and `build/polymer_dynamics`.
 The CTest checks use fixed seeds to test finite integration, force consistency and the radius of gyration of a straight chain, including translation invariance. CI is configured for Linux. These are engineering and numerical sanity checks, not a validation of equilibrium distributions or historical figures. The extended interactions are not enabled in the default build.
 
 The 1D entry point runs a forced double-well simulation with stochastic Verlet. The polymer entry point runs a three-dimensional chain and writes trajectory and observable data; its plotting and visualization routines call external tools (gnuplot and VMD). See each module's source to configure the experiment.
+
+## Numerical convergence example
+
+After building, run:
+
+```bash
+./build/harmonic_benchmark > harmonic_convergence.csv
+```
+
+This standalone example compares Euler, velocity Verlet and RK4 against the exact unit-frequency harmonic oscillator trajectory at time 4. It reports phase-space error, absolute energy error and observed convergence order over five step sizes. CTest checks the expected first-, second- and fourth-order convergence. It tests deterministic integrators without invoking visualization tools; it does not establish stochastic convergence or equilibrium accuracy.
 
 ## Further reading
 
