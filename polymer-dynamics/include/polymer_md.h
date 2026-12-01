@@ -43,7 +43,7 @@ typedef Vector(*FuncionFuerzaExtremo)(Particula, Particula);
 typedef Vector(*FuncionFuerzaIntermedio)(Particula, Particula, Particula);
 // NUMEROS ALEATORIOS
 
-#define NormRANu (2.3283063671E-10F)
+#define NormRANu ((1.0 / 4294967296.0))
 extern unsigned int irr[256];
 extern unsigned int ir1;
 extern unsigned char ind_ran, ig1, ig2, ig3;

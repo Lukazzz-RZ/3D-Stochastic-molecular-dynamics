@@ -37,7 +37,17 @@ The original numerical study uses analytical polymer predictions and equipartiti
 
 ## Source and reproducibility
 
-Each module has its own `src/` and `include/` directories and is intended to be compiled separately. The source includes platform-specific plotting and visualization calls. The current snapshot does not contain the Makefiles referred to in the original notes; an independently verified build and automated reproduction of the historical figures are not yet available.
+Each module has its own `src/` and `include/` directories. Build both with CMake and a C11 compiler:
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
+```
+
+On Linux the executables are `build/stochastic_1d` and `build/polymer_dynamics`. Run each in a separate working directory to keep its generated results apart. The polymer target selects `utils.c`; `simulation_setup.c` is a preserved alternative initialization snapshot with duplicate definitions and is not linked.
+
+The CTest checks use fixed seeds to test finite integration, force consistency and the radius of gyration of a straight chain, including translation invariance. CI is configured for Linux. These are engineering and numerical sanity checks, not a validation of equilibrium distributions or historical figures. The extended interactions are not enabled in the default build.
 
 The 1D entry point runs a forced double-well simulation with stochastic Verlet. The polymer entry point runs a three-dimensional chain and writes trajectory and observable data; its plotting and visualization routines call external tools (gnuplot and VMD). See each module's source to configure the experiment.
 

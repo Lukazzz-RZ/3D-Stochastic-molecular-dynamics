@@ -20,7 +20,7 @@
 
 #define PI acos(-1.0)
 #define N_BINS 50
-#define RANDOM_NORMALIZATION 2.3283063671E-10F
+#define RANDOM_NORMALIZATION (1.0 / 4294967296.0)
 
 typedef double (*ForceFunction)(double x);
 

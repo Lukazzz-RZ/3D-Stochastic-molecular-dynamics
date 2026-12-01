@@ -29,9 +29,9 @@ void initialize_simulation(void) {
 }
 
 void seed_random_generator(int seed) {
-    int value = seed;
-    const int factor = 67397;
-    const int offset = 7364893;
+    unsigned int value = (unsigned int)seed;
+    const unsigned int factor = 67397;
+    const unsigned int offset = 7364893;
 
     srand(seed);
 
