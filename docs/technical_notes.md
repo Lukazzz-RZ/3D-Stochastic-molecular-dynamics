@@ -44,7 +44,7 @@ The first module studies simple one-dimensional systems such as the harmonic osc
   - [Double-Well Occupation Correction](#double-well-occupation-correction)
   - [Analytical Radius of Gyration](#analytical-radius-of-gyration)
   - [Bending Force Derivation](#bending-force-derivation)
-  - [Dihedral Force: Future Extension](#dihedral-force-future-extension)
+  - [Dihedral Force: Analytical Background](#dihedral-force-future-extension)
 - [Documentation](#documentation)
 - [How to Run](#how-to-run)
 - [Requirements](#requirements)
@@ -706,9 +706,9 @@ The bending term introduces chain stiffness and allows the model to move beyond 
 
 ---
 
-## Dihedral Force: Future Extension
+## Dihedral Force: Analytical Background
 
-A possible future extension is the inclusion of dihedral interactions involving four consecutive particles.
+The following theoretical derivation concerns dihedral interactions involving four consecutive particles.
 
 The proposed dihedral potential has the form:
 
@@ -750,7 +750,7 @@ The angle can be defined from:
 cos(phi) = (c1 · c2) / (|c1| |c2|)
 ```
 
-However, a robust implementation should use a signed definition of the dihedral angle, since the cosine alone does not distinguish chirality. For this reason, the dihedral force is left as future work rather than part of the current implemented model.
+A signed definition of the dihedral angle distinguishes chirality, which the cosine alone cannot encode. This derivation is analytical background, separate from the implemented interactions.
 
 ---
 
@@ -772,27 +772,15 @@ The analytical material is especially useful for understanding:
 
 # How to Run
 
-Each module can be compiled independently.
-
-## Stochastic 1D
+Build both modules from the repository root:
 
 ```bash
-cd stochastic-1d
-make
-./simulation
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
 ```
 
-## Polymer Dynamics
-
-```bash
-cd polymer-dynamics
-make
-./simulation
-```
-
-Some plotting features may require `gnuplot`.
-
----
+Run `build/stochastic_1d` or `build/polymer_dynamics` from separate working directories. See the [main README](../README.md) for the analytical benchmark and visualization requirements.
 
 # Requirements
 
@@ -842,7 +830,7 @@ This repository covers:
 
 This project is intended as a computational physics and molecular simulation study.
 
-The code is designed to explore physical behavior rather than provide a production molecular dynamics engine.
+The code explores the physical behaviour of stochastic systems and polymer chains.
 
 The structure separates simple stochastic models from polymer simulations so that each part can be studied and extended independently.
 
